@@ -1,0 +1,67 @@
+﻿<Window x:Class="AnimalShelterApp.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Height="350" Width="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FDF8F0">
+
+    <Grid Margin="25,20,25,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="🐾 Приют для животных 🐾" 
+                   FontSize="22" FontWeight="Bold" 
+                   Foreground="#4A3728"
+                   HorizontalAlignment="Center" Margin="0,0,0,25"/>
+
+        <!-- Поле Логин -->
+        <Grid Grid.Row="1" Margin="0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Логин:" FontSize="14" FontWeight="SemiBold" 
+                       Foreground="#4A3728" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtLogin" Grid.Column="1" Height="32" 
+                     FontSize="14" Padding="8,5" 
+                     Background="White" Foreground="#4A3728"
+                     BorderBrush="#E6D5B8" BorderThickness="1"/>
+        </Grid>
+
+        <!-- Поле Пароль -->
+        <Grid Grid.Row="2" Margin="0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Пароль:" FontSize="14" FontWeight="SemiBold" 
+                       Foreground="#4A3728" VerticalAlignment="Center"/>
+            <PasswordBox x:Name="txtPassword" Grid.Column="1" Height="32" 
+                         FontSize="14" Padding="8,5"
+                         Background="White" Foreground="#4A3728"
+                         BorderBrush="#E6D5B8" BorderThickness="1"/>
+        </Grid>
+
+        <!-- Кнопка Входа -->
+        <Button Grid.Row="3" Content="Войти" Width="120" Height="40" 
+                HorizontalAlignment="Center" Margin="0,25,0,15"
+                FontSize="14" FontWeight="Bold"
+                Background="#D4B48C" Foreground="#4A3728"
+                BorderBrush="#E6D5B8" BorderThickness="1"
+                Cursor="Hand"
+                Click="LoginButton_Click"/>
+
+        <!-- Статусная строка (для сообщений) -->
+        <TextBlock Grid.Row="4" Text="" x:Name="txtStatus" 
+                   Foreground="#B88D5E" HorizontalAlignment="Center" 
+                   VerticalAlignment="Bottom" Margin="0,10"
+                   FontSize="12"/>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+﻿<Window x:Class="AnimalShelterApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Приют для животных" Height="650" Width="1100"
+        MinHeight="550" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#FDF8F0">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Background="#F5EDE2" Height="40">
+            <MenuItem Header="🏠 Главная" Click="Dashboard_Click" 
+                      FontSize="14" FontWeight="SemiBold" Padding="15,8"/>
+            <MenuItem Header="🐕 Животные" Click="Animals_Click" 
+                      FontSize="14" FontWeight="SemiBold" Padding="15,8"/>
+            <MenuItem Header="📋 Заявки" Click="Applications_Click" 
+                      FontSize="14" FontWeight="SemiBold" Padding="15,8"/>
+            <MenuItem Header="👥 Волонтёры" x:Name="VolunteersMenuItem" Click="Volunteers_Click" 
+                      FontSize="14" FontWeight="SemiBold" Padding="15,8"/>
+            <MenuItem Header="🚪 Выход" Click="Exit_Click" 
+                      FontSize="14" FontWeight="SemiBold" Padding="15,8"/>
+        </Menu>
+
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </DockPanel>
+</Window>

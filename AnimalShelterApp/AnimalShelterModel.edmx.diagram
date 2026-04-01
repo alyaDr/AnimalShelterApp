@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="450b095c06a446baaf9b0741377bb9a8" Name="Diagram1">
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Animals" Width="1.5" PointX="5.25" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Applicants" Width="1.5" PointX="5.25" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Applications" Width="1.5" PointX="7.5" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Breeds" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Roles" Width="1.5" PointX="7.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Species" Width="1.5" PointX="0.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Tasks" Width="1.5" PointX="10" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Users" Width="1.5" PointX="10" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AnimalShelterDBModel.Volunteers" Width="1.5" PointX="7.75" PointY="0.875" IsExpanded="true" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Animals__BreedID__32E0915F" ManuallyRouted="false" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Animals__Species__31EC6D26" ManuallyRouted="false" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Applicati__Anima__38996AB5" ManuallyRouted="false" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Applicati__Appli__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Breeds__SpeciesI__2E1BDC42" ManuallyRouted="false" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Users__RoleID__286302EC" ManuallyRouted="false" />
+        <AssociationConnector Association="AnimalShelterDBModel.FK__Tasks__Volunteer__3F466844" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

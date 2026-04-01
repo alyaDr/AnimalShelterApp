@@ -1,0 +1,177 @@
+﻿<Page x:Class="AnimalShelterApp.AnimalsListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Животные" Background="#FDF8F0">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Кнопки управления (оставляем как было) -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="AddBtn" Content="➕ Добавить животное" Width="175" Height="35" 
+                    Click="AddBtn_Click" Margin="0,0,10,0"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"/>
+            <Button x:Name="EditBtn" Content="✏ Редактировать" Width="135" Height="35" 
+                    Click="EditBtn_Click" Margin="0,0,10,0"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"/>
+            <Button x:Name="DeleteBtn" Content="❌ Удалить" Width="100" Height="35" 
+                    Click="DeleteBtn_Click"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"/>
+        </StackPanel>
+
+        <!-- Поиск и фильтр (оставляем как было) -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" BorderBrush="#E6D5B8" BorderThickness="1" Padding="12,8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="SearchBox" Grid.Column="0" Height="32" Padding="10,5" 
+                         Background="White" BorderBrush="#E6D5B8" BorderThickness="1" 
+                         TextChanged="SearchBox_TextChanged" Foreground="#4A3728"/>
+                <TextBlock Grid.Column="1" Text="Статус:" VerticalAlignment="Center" Margin="15,0,8,0" Foreground="#4A3728" FontSize="13"/>
+                <ComboBox x:Name="FilterStatus" Grid.Column="2" Width="130" Height="25" 
+                          SelectionChanged="FilterStatus_SelectionChanged" 
+                          Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728">
+                    <ComboBoxItem Content="Все статусы" IsSelected="True"/>
+                    <ComboBoxItem Content="В приюте"/>
+                    <ComboBoxItem Content="Пристроен"/>
+                    <ComboBoxItem Content="На передержке"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Таблица животных -->
+        <DataGrid x:Name="AnimalsGrid" Grid.Row="2" 
+                  AutoGenerateColumns="False" IsReadOnly="True" 
+                  SelectionMode="Single" CanUserAddRows="False"
+                  AlternatingRowBackground="#F5EDE2" Background="White" 
+                  Foreground="#4A3728" FontSize="13"
+                  BorderBrush="#E6D5B8" BorderThickness="1" RowHeight="36"
+                  SelectionChanged="AnimalsGrid_SelectionChanged"
+                  Height="350" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Кличка" Binding="{Binding Name}" Width="120"/>
+                <DataGridTextColumn Header="Вид" Binding="{Binding Species.SpeciesName}" Width="100"/>
+                <DataGridTextColumn Header="Порода" Binding="{Binding Breeds.BreedName}" Width="130"/>
+                <DataGridTextColumn Header="Пол" Binding="{Binding Gender}" Width="70"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="Дата поступления" Binding="{Binding ArrivalDate, StringFormat='dd.MM.yyyy'}" Width="110"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Форма добавления/редактирования животного -->
+        <Border x:Name="EditForm" Grid.Row="3" Background="#F5EDE2" CornerRadius="12" 
+                BorderBrush="#E6D5B8" BorderThickness="1" Padding="15" Margin="0,15,0,0" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="FormTitle" Text="➕ Добавление животного" 
+                           FontSize="16" FontWeight="SemiBold" Foreground="#4A3728" Margin="0,0,0,15"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Кличка:" Grid.Row="0" Grid.Column="0" 
+                    VerticalAlignment="Center" 
+                    Foreground="#4A3728" FontWeight="SemiBold"
+                    Margin="0,0,8,0"/>
+                    <TextBox x:Name="txtName" Grid.Row="0" Grid.Column="1" 
+                    Height="32" Margin="0,5,15,5" Padding="10,6" 
+                    Background="White" BorderBrush="#E6D5B8" BorderThickness="1" 
+                    Foreground="#4A3728" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Text="Вид:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="15,0,8,0" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbSpecies" Grid.Row="0" Grid.Column="3" Height="32" Margin="0,5,15,5" Padding="8,0" 
+                    DisplayMemberPath="SpeciesName" SelectedValuePath="SpeciesID"
+                    Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Порода:" Grid.Row="1" Grid.Column="0" 
+                    VerticalAlignment="Center" 
+                    Foreground="#4A3728"
+                    Margin="0,0,8,0"/>
+                    <ComboBox x:Name="cmbBreed" Grid.Row="1" Grid.Column="1" 
+                    Height="32" Margin="0,5,15,5" Padding="8,0"
+                    DisplayMemberPath="BreedName" SelectedValuePath="BreedID"
+                    Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728"
+                    VerticalContentAlignment="Center"/>
+
+                    <TextBlock Text="Пол:" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="15,0,8,0" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbGender" Grid.Row="1" Grid.Column="3" Height="32" Margin="0,5,15,5" Padding="8,0"  VerticalContentAlignment="Center">
+                    <ComboBoxItem Content="Мужской"/>
+                    <ComboBoxItem Content="Женский"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Дата рождения:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728"/>
+                    <DatePicker x:Name="dpBirthDate" Grid.Row="2" Grid.Column="1" Height="32" Margin="0,5" 
+                    Background="White" BorderBrush="#E6D5B8"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="2" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Right" 
+                    Margin="15,0,8,0"
+                    Foreground="#4A3728" FontWeight="SemiBold"
+                    TextWrapping="Wrap" TextAlignment="Right">
+                    Дата<LineBreak/>поступления:
+                    </TextBlock>
+                    <DatePicker x:Name="dpArrivalDate" Grid.Row="2" Grid.Column="3" 
+                    Height="32" Margin="0,5,15,5" 
+                    Background="White" BorderBrush="#E6D5B8"/>
+
+                    <TextBlock Text="Статус:" Grid.Row="3" Grid.Column="0" 
+                    VerticalAlignment="Center" 
+                    Foreground="#4A3728" FontWeight="SemiBold"
+                    Margin="0,0,8,0"/>
+                    <ComboBox x:Name="cmbStatus" Grid.Row="3" Grid.Column="1" 
+                    Height="32" Margin="0,5,15,5" Padding="8,0"
+                    Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728"
+                    VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="В приюте"/>
+                        <ComboBoxItem Content="Пристроен"/>
+                        <ComboBoxItem Content="На передержке"/>
+                    </ComboBox>
+
+                    <TextBlock Text="         Описание:" Grid.Row="3" Grid.Column="2" VerticalAlignment="Top" Margin="15,12,8,0" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtDescription" Grid.Row="3" Grid.Column="3" Height="80" Margin="0,8,15,5" Padding="10,8"  
+                             TextWrapping="Wrap" AcceptsReturn="True" Background="White" 
+                             BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728" VerticalScrollBarVisibility="Auto"/>
+                </Grid>
+                
+                <!-- ИСПРАВЛЕННЫЕ КНОПКИ -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button Height="35" Click="SaveAnimal_Click" Margin="0,0,10,0"
+                            Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="💾 Сохранить" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                    <Button Height="35" Click="CancelEdit_Click"
+                            Background="#E6D5B8" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="❌ Отмена" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Счётчик записей -->
+        <TextBlock x:Name="RecordsCount" Grid.Row="5" Text="Всего животных: 0" 
+                   Foreground="#8B7355" Margin="0,10,0,0" HorizontalAlignment="Right" FontSize="11"/>
+    </Grid>
+</Page>

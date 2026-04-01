@@ -1,0 +1,234 @@
+﻿<Page x:Class="AnimalShelterApp.ApplicationsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Заявки" Background="#FDF8F0">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Кнопки управления заявками -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="AddAppBtn" Height="35" Click="AddAppBtn_Click" Margin="0,0,10,0"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                    Padding="12,5">
+                <TextBlock Text="➕ Новая заявка" FontSize="12" FontWeight="SemiBold"/>
+            </Button>
+            <Button x:Name="EditAppBtn" Height="35" Click="EditAppBtn_Click" Margin="0,0,10,0"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                    Padding="12,5">
+                <TextBlock Text="✏ Редактировать заявку" FontSize="12" FontWeight="SemiBold"/>
+            </Button>
+            <Button x:Name="ChangeStatusBtn" Height="35" Click="ChangeStatusBtn_Click" Margin="0,0,10,0"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                    Padding="12,5">
+                <TextBlock Text="✏ Изменить статус" FontSize="12" FontWeight="SemiBold"/>
+            </Button>
+            <Button x:Name="DeleteAppBtn" Height="35" Click="DeleteAppBtn_Click"
+                    Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                    Padding="12,5">
+                <TextBlock Text="❌ Удалить" FontSize="12" FontWeight="SemiBold"/>
+            </Button>
+        </StackPanel>
+
+        <!-- Таблица заявок с добавленной колонкой Адрес -->
+        <DataGrid x:Name="ApplicationsGrid" Grid.Row="1" 
+                  AutoGenerateColumns="False" IsReadOnly="True" 
+                  SelectionMode="Single" CanUserAddRows="False"
+                  AlternatingRowBackground="#F5EDE2" Background="White" 
+                  Foreground="#4A3728" FontSize="13"
+                  BorderBrush="#E6D5B8" BorderThickness="1" RowHeight="36"
+                  SelectionChanged="ApplicationsGrid_SelectionChanged"
+                  Height="350" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding ApplicationID}" Width="60"/>
+                <DataGridTextColumn Header="Животное" Binding="{Binding Animals.Name}" Width="140"/>
+                <DataGridTextColumn Header="Заявитель" Binding="{Binding Applicants.FullName}" Width="160"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Applicants.Phone}" Width="120"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Applicants.Email}" Width="150"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Applicants.Address}" Width="150"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding ApplicationDate, StringFormat='dd.MM.yyyy'}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                <DataGridTextColumn Header="Комментарий" Binding="{Binding Comments}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Форма новой заявки -->
+        <Border x:Name="NewForm" Grid.Row="2" Background="#F5EDE2" CornerRadius="12" 
+                BorderBrush="#E6D5B8" BorderThickness="1" Padding="15" Margin="0,15,0,0" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="➕ Новая заявка" FontSize="16" FontWeight="SemiBold" 
+                           Foreground="#4A3728" Margin="0,0,0,15"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Животное:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbAnimal" Grid.Row="0" Grid.Column="1" Height="32" Margin="0,5" 
+                              DisplayMemberPath="Name" SelectedValuePath="AnimalID"
+                              Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728"/>
+
+                    <TextBlock Text="ФИО заявителя:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtFullName" Grid.Row="1" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Телефон:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtPhone" Grid.Row="2" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Email:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtEmail" Grid.Row="3" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Адрес:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtAddress" Grid.Row="4" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Комментарий:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Top" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtComments" Grid.Row="5" Grid.Column="1" Height="70" Margin="0,5" Padding="10,6" 
+                             TextWrapping="Wrap" AcceptsReturn="True" Background="White" 
+                             BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button Height="35" Click="SaveNewApp_Click" Margin="0,0,10,0"
+                            Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="💾 Отправить" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                    <Button Height="35" Click="CancelNewApp_Click"
+                            Background="#E6D5B8" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="❌ Отмена" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Форма изменения статуса -->
+        <Border x:Name="StatusForm" Grid.Row="3" Background="#F5EDE2" CornerRadius="12" 
+                BorderBrush="#E6D5B8" BorderThickness="1" Padding="15" Margin="0,15,0,0" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="✏ Изменение статуса" FontSize="16" FontWeight="SemiBold" 
+                           Foreground="#4A3728" Margin="0,0,0,15"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Статус:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbStatus" Grid.Row="0" Grid.Column="1" Height="32" Margin="0,5" 
+                              Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728">
+                        <ComboBoxItem Content="Новая"/>
+                        <ComboBoxItem Content="Одобрена"/>
+                        <ComboBoxItem Content="Отказ"/>
+                        <ComboBoxItem Content="Животное передано"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Комментарий:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Top" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtComment" Grid.Row="1" Grid.Column="1" Height="70" Margin="0,5" Padding="10,6" 
+                             TextWrapping="Wrap" AcceptsReturn="True" Background="White" 
+                             BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button Height="35" Click="SaveStatus_Click" Margin="0,0,10,0"
+                            Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="💾 Сохранить" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                    <Button Height="35" Click="CancelStatus_Click"
+                            Background="#E6D5B8" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="❌ Отмена" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Форма редактирования заявки -->
+        <Border x:Name="EditAppForm" Grid.Row="4" Background="#F5EDE2" CornerRadius="12" 
+                BorderBrush="#E6D5B8" BorderThickness="1" Padding="15" Margin="0,15,0,0" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="✏ Редактирование заявки" FontSize="16" FontWeight="SemiBold" 
+                           Foreground="#4A3728" Margin="0,0,0,15"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Животное:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbEditAnimal" Grid.Row="0" Grid.Column="1" Height="32" Margin="0,5" 
+                              DisplayMemberPath="Name" SelectedValuePath="AnimalID"
+                              Background="White" BorderBrush="#E6D5B8" Foreground="#4A3728"/>
+
+                    <TextBlock Text="ФИО заявителя:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtEditFullName" Grid.Row="1" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Телефон:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtEditPhone" Grid.Row="2" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Email:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtEditEmail" Grid.Row="3" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Адрес:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtEditAddress" Grid.Row="4" Grid.Column="1" Height="32" Margin="0,5" Padding="10,6" 
+                             Background="White" BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+
+                    <TextBlock Text="Комментарий:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Top" Foreground="#4A3728"/>
+                    <TextBox x:Name="txtEditComments" Grid.Row="5" Grid.Column="1" Height="70" Margin="0,5" Padding="10,6" 
+                             TextWrapping="Wrap" AcceptsReturn="True" Background="White" 
+                             BorderBrush="#E6D5B8" BorderThickness="1" Foreground="#4A3728"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button Height="35" Click="SaveEditedApp_Click" Margin="0,0,10,0"
+                            Background="#D4B48C" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="💾 Сохранить" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                    <Button Height="35" Click="CancelEditApp_Click"
+                            Background="#E6D5B8" Foreground="#4A3728" BorderBrush="#C49A6C" BorderThickness="1"
+                            Padding="12,5">
+                        <TextBlock Text="❌ Отмена" FontSize="13" FontWeight="SemiBold"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Счётчик записей -->
+        <TextBlock x:Name="RecordsCount" Grid.Row="5" Text="Всего заявок: 0" 
+                   Foreground="#8B7355" Margin="0,10,0,0" HorizontalAlignment="Right" FontSize="11"/>
+    </Grid>
+</Page>
